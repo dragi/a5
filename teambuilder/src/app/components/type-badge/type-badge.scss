@@ -1,0 +1,12 @@
+.type-badge {
+  display: inline-block;
+  background-color: var(--type-color);
+  color: var(--tb-charcoal);
+  border: 2px solid var(--tb-charcoal);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}

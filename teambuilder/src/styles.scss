@@ -57,3 +57,23 @@ h2 {
   border-radius: 1rem;
   box-shadow: 0 6px 0 var(--tb-charcoal);
 }
+
+/* type colors, shared by type badges and type filter buttons */
+.type-normal   { --type-color: #c6c6a7; }
+.type-fire     { --type-color: #f5ac78; }
+.type-water    { --type-color: #9db7f5; }
+.type-electric { --type-color: #fae078; }
+.type-grass    { --type-color: #a7db8d; }
+.type-ice      { --type-color: #bce6e6; }
+.type-fighting { --type-color: #d67873; }
+.type-poison   { --type-color: #c183c1; }
+.type-ground   { --type-color: #ebd69d; }
+.type-flying   { --type-color: #c6b7f5; }
+.type-psychic  { --type-color: #fa92b2; }
+.type-bug      { --type-color: #c6d16e; }
+.type-rock     { --type-color: #d1c17d; }
+.type-ghost    { --type-color: #a292bc; }
+.type-dragon   { --type-color: #a27dfa; }
+.type-dark     { --type-color: #a29288; }
+.type-steel    { --type-color: #d1d1e0; }
+.type-fairy    { --type-color: #f4bdc9; }

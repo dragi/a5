@@ -1,0 +1,13 @@
+<a class="card pokemon-card h-100" [routerLink]="['/pokemon', pokemon().name]">
+  <img class="card-img-top" [src]="pokemon().image" alt=""
+       loading="lazy" width="200" height="200">
+  <div class="card-body text-center">
+    <p class="dex-number mb-1">#{{ dexNumber() }}</p>
+    <h2 class="card-title text-capitalize">{{ displayName() }}</h2>
+    <div class="d-flex justify-content-center flex-wrap gap-1">
+      @for (type of pokemon().types; track type) {
+        <app-type-badge [type]="type" />
+      }
+    </div>
+  </div>
+</a>
