@@ -1,0 +1,27 @@
+<nav class="navbar navbar-expand-md site-nav">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/" (click)="closeMenu()">Team Builder</a>
+
+    <button class="navbar-toggler" type="button"
+            aria-controls="main-nav"
+            [attr.aria-expanded]="menuOpen()"
+            aria-label="Toggle navigation"
+            (click)="toggleMenu()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="main-nav" [class.show]="menuOpen()">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/" routerLinkActive="active"
+             [routerLinkActiveOptions]="{ exact: true }"
+             ariaCurrentWhenActive="page" (click)="closeMenu()">Browse</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/team" routerLinkActive="active"
+             ariaCurrentWhenActive="page" (click)="closeMenu()">My Team</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

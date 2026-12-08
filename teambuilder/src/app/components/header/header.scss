@@ -1,0 +1,31 @@
+.site-nav {
+  background-color: var(--tb-red);
+  border-bottom: 4px solid var(--tb-charcoal);
+  --bs-navbar-color: var(--tb-cream);
+  --bs-navbar-hover-color: var(--tb-cream);
+  --bs-navbar-active-color: var(--tb-yellow);
+  --bs-navbar-brand-color: var(--tb-cream);
+  --bs-navbar-brand-hover-color: var(--tb-yellow);
+  --bs-navbar-toggler-border-color: var(--tb-cream);
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28253, 246, 227, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar-brand {
+  font-family: var(--tb-pixel-font);
+  font-size: 1rem;
+}
+
+.nav-link {
+  font-family: var(--tb-pixel-font);
+  font-size: 0.7rem;
+  padding: 0.6rem 0.9rem !important;
+  border-radius: 0.5rem;
+}
+
+.nav-link:hover {
+  background-color: var(--tb-red-dark);
+}
+
+.nav-link.active {
+  background-color: var(--tb-charcoal);
+}

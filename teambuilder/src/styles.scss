@@ -1,0 +1,59 @@
+:root {
+  --tb-red: #d63c3c;
+  --tb-red-dark: #a82828;
+  --tb-cream: #fdf6e3;
+  --tb-charcoal: #2b2d42;
+  --tb-yellow: #f4c542;
+  --tb-pixel-font: 'Press Start 2P', monospace;
+
+  /* override Bootstrap's defaults */
+  --bs-body-bg: var(--tb-cream);
+  --bs-body-color: var(--tb-charcoal);
+  --bs-link-color-rgb: 168, 40, 40;
+  --bs-link-hover-color-rgb: 214, 60, 60;
+}
+
+h1, h2, h3, .btn {
+  font-family: var(--tb-pixel-font);
+}
+
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.btn {
+  border-width: 3px;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 0 var(--tb-charcoal);
+  font-size: 0.75rem;
+  padding: 0.6rem 1rem;
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--tb-charcoal);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--tb-red);
+  --bs-btn-border-color: var(--tb-charcoal);
+  --bs-btn-hover-bg: var(--tb-red-dark);
+  --bs-btn-hover-border-color: var(--tb-charcoal);
+  --bs-btn-active-bg: var(--tb-red-dark);
+  --bs-btn-active-border-color: var(--tb-charcoal);
+  --bs-btn-disabled-bg: var(--tb-red);
+  --bs-btn-disabled-border-color: var(--tb-charcoal);
+}
+
+.card {
+  border: 3px solid var(--tb-charcoal);
+  border-radius: 1rem;
+  box-shadow: 0 6px 0 var(--tb-charcoal);
+}
