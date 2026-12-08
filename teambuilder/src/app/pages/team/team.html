@@ -1,1 +1,32 @@
 <h1>My Team</h1>
+
+@if (team().length === 0) {
+  <div class="card empty-team text-center">
+    <h2>Your team is empty</h2>
+    <p>Browse Pokémon and press "Add to team" to build a team of up to {{ maxSize }}.</p>
+    <a routerLink="/" class="btn btn-primary align-self-center">Browse Pokémon</a>
+  </div>
+} @else {
+  <div class="card team-summary mb-4">
+    <p class="mb-2"><strong>{{ team().length }} / {{ maxSize }}</strong> Pokémon</p>
+    <div class="d-flex flex-wrap align-items-center gap-1">
+      <span class="fw-bold me-1">Types:</span>
+      @for (type of teamTypes(); track type) {
+        <app-type-badge [type]="type" />
+      }
+    </div>
+  </div>
+
+  <div class="row g-3">
+    @for (pokemon of team(); track pokemon.id) {
+      <div class="col-6 col-md-4 col-lg-2">
+        <app-pokemon-card [pokemon]="pokemon" />
+      </div>
+    }
+    @for (slot of emptySlots(); track $index) {
+      <div class="col-6 col-md-4 col-lg-2">
+        <div class="empty-slot" aria-hidden="true">Empty slot</div>
+      </div>
+    }
+  </div>
+}

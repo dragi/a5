@@ -3,8 +3,9 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { forkJoin } from 'rxjs';
 import { PokemonService } from '../../services/pokemon.service';
-import { PokemonDetail, artworkUrl, formatName } from '../../data/pokemon';
+import { PokemonDetail, PokemonSummary, artworkUrl, formatName } from '../../data/pokemon';
 import { TypeBadge } from '../../components/type-badge/type-badge';
+import { TeamButton } from '../../components/team-button/team-button';
 
 const STAT_LABELS: Record<string, string> = {
   'hp': 'HP',
@@ -17,7 +18,7 @@ const STAT_LABELS: Record<string, string> = {
 const MAX_STAT = 255;
 
 @Component({
-  imports: [RouterLink, TypeBadge],
+  imports: [RouterLink, TypeBadge, TeamButton],
   selector: 'app-detail',
   styleUrl: './detail.scss',
   templateUrl: './detail.html',
@@ -59,6 +60,11 @@ export class Detail implements OnInit {
 
   statTotal = computed(() => this.stats().reduce((sum, s) => sum + s.value, 0));
 
+  summary = computed<PokemonSummary | null>(() => {
+    const p = this.pokemon();
+    return p ? { id: p.id, name: p.name, types: this.types(), image: this.image() } : null;
+  });
+  
   ngOnInit() {
     const name = this.route.snapshot.paramMap.get('name') ?? '';
 

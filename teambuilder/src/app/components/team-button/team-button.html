@@ -1,0 +1,14 @@
+<button type="button" class="btn team-button"
+        [class.btn-primary]="!onTeam()"
+        [class.btn-outline-dark]="onTeam()"
+        [disabled]="!onTeam() && full()"
+        [attr.aria-label]="label()"
+        (click)="toggle()">
+  @if (onTeam()) {
+    Remove
+  } @else if (full()) {
+    Team full
+  } @else {
+    + Add to team
+  }
+</button>

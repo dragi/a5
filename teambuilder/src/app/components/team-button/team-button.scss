@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+.team-button {
+  width: 100%;
+  font-family: var(--bs-body-font-family);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.btn-outline-dark {
+  --bs-btn-color: var(--tb-charcoal);
+  --bs-btn-border-color: var(--tb-charcoal);
+  --bs-btn-hover-bg: var(--tb-charcoal);
+  --bs-btn-hover-border-color: var(--tb-charcoal);
+}

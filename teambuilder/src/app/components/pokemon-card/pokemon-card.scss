@@ -6,7 +6,6 @@
 .pokemon-card {
   background-color: #fff;
   color: var(--tb-charcoal);
-  text-decoration: none;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
@@ -33,4 +32,18 @@
 .card-title {
   font-size: 0.65rem;
   line-height: 1.6;
+}
+
+.card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* sits above the stretched link so the button gets its own clicks */
+.team-action {
+  position: relative;
+  z-index: 2;
+  background-color: transparent;
+  border-top: none;
+  padding-top: 0;
 }

@@ -29,3 +29,16 @@
 .nav-link.active {
   background-color: var(--tb-charcoal);
 }
+
+.team-count {
+  display: inline-block;
+  min-width: 1.5rem;
+  margin-left: 0.4rem;
+  padding: 0.15rem 0.35rem;
+  background-color: var(--tb-yellow);
+  color: var(--tb-charcoal);
+  border: 2px solid var(--tb-charcoal);
+  border-radius: 999px;
+  font-size: 0.6rem;
+  text-align: center;
+}

@@ -2,9 +2,10 @@ import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PokemonSummary, formatName } from '../../data/pokemon';
 import { TypeBadge } from '../type-badge/type-badge';
+import { TeamButton } from '../team-button/team-button';
 
 @Component({
-  imports: [RouterLink, TypeBadge],
+  imports: [RouterLink, TypeBadge, TeamButton],
   selector: 'app-pokemon-card',
   styleUrl: './pokemon-card.scss',
   templateUrl: './pokemon-card.html',

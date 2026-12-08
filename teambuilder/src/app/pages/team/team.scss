@@ -1,0 +1,17 @@
+.empty-team,
+.team-summary {
+  background-color: #fff;
+  padding: 1.5rem;
+}
+
+.empty-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 200px;
+  border: 3px dashed #b5b7c2;
+  border-radius: 1rem;
+  color: #6c6f7d;
+  font-weight: 700;
+}

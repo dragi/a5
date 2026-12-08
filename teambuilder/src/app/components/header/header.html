@@ -19,7 +19,12 @@
         </li>
         <li class="nav-item">
           <a class="nav-link" routerLink="/team" routerLinkActive="active"
-             ariaCurrentWhenActive="page" (click)="closeMenu()">My Team</a>
+             ariaCurrentWhenActive="page" (click)="closeMenu()">
+            My Team
+            @if (teamCount() > 0) {
+              <span class="team-count">{{ teamCount() }}<span class="visually-hidden"> Pokémon on team</span></span>
+            }
+          </a>
         </li>
       </ul>
     </div>

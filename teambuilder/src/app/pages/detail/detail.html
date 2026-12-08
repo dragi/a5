@@ -29,7 +29,12 @@
             <app-type-badge [type]="type" />
           }
         </div>
-
+        
+        @if (summary(); as s) {
+          <div class="detail-team-button mb-3">
+            <app-team-button [pokemon]="s" />
+          </div>
+        }
         <p>{{ description() }}</p>
 
         <dl class="row facts">
