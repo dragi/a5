@@ -1,0 +1,23 @@
+/* hidden above the page until it gets keyboard focus */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background-color: var(--tb-yellow);
+  color: var(--tb-charcoal);
+  border: 3px solid var(--tb-charcoal);
+  border-radius: 0.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* main only gets focus from code, it doesn't need a ring */
+main:focus {
+  outline: none;
+}

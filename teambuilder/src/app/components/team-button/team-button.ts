@@ -1,6 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { PokemonSummary, formatName } from '../../data/pokemon';
-import { TeamService } from '../../services/team.service';
+import { TeamService, MAX_TEAM_SIZE } from '../../services/team.service';
+import { AnnouncerService } from '../../services/announcer.service';
 
 @Component({
   imports: [],
@@ -10,6 +11,7 @@ import { TeamService } from '../../services/team.service';
 })
 export class TeamButton {
   private teamService = inject(TeamService);
+  private announcer = inject(AnnouncerService);
 
   pokemon = input.required<PokemonSummary>();
 
@@ -25,10 +27,14 @@ export class TeamButton {
   });
 
   toggle() {
+    const name = formatName(this.pokemon().name);
+
     if (this.onTeam()) {
       this.teamService.remove(this.pokemon().id);
+      this.announcer.announce(`${name} removed from team. ${this.teamService.team().length} of ${MAX_TEAM_SIZE}.`);
     } else {
       this.teamService.add(this.pokemon());
+      this.announcer.announce(`${name} added to team. ${this.teamService.team().length} of ${MAX_TEAM_SIZE}.`);
     }
   }
 }

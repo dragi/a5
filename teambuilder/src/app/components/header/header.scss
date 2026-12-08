@@ -42,3 +42,11 @@
   font-size: 0.6rem;
   text-align: center;
 }
+
+.navbar-brand:focus-visible,
+.nav-link:focus-visible,
+.navbar-toggler:focus-visible {
+  outline: 3px solid var(--tb-yellow);
+  outline-offset: 2px;
+  box-shadow: none;
+}

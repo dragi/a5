@@ -47,3 +47,13 @@
   border-top: none;
   padding-top: 0;
 }
+
+/* when the card's link has keyboard focus, outline the whole card instead of just the name */
+.card-title a:focus-visible {
+  outline: none;
+}
+
+.pokemon-card:has(.stretched-link:focus-visible) {
+  outline: 3px solid var(--tb-charcoal);
+  outline-offset: 3px;
+}

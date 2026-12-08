@@ -77,3 +77,28 @@ h2 {
 .type-dark     { --type-color: #a29288; }
 .type-steel    { --type-color: #d1d1e0; }
 .type-fairy    { --type-color: #f4bdc9; }
+
+/* strong keyboard focus ring everywhere (mouse clicks don't trigger it) */
+:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible {
+  outline: 3px solid var(--tb-charcoal);
+  outline-offset: 3px;
+}
+
+/* the pixel font is wide, so headings shrink on phones */
+@media (max-width: 575.98px) {
+  h1 {
+    font-size: 1.1rem;
+  }
+}
+
+/* respect the "reduce motion" system setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
