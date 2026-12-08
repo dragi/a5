@@ -1,0 +1,59 @@
+.artwork-card {
+  background-color: #fff;
+  padding: 1.5rem;
+}
+
+.artwork-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.dex-number {
+  font-weight: 700;
+  color: #6c6f7d;
+}
+
+.genus {
+  font-style: italic;
+  color: #6c6f7d;
+}
+
+.facts dt {
+  font-weight: 700;
+}
+
+.stats-card {
+  background-color: #fff;
+  padding: 1.5rem;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 5rem 2.5rem 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.stat-label {
+  font-weight: 700;
+}
+
+.stat-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  --bs-progress-bar-bg: var(--tb-red);
+  height: 1rem;
+  background-color: var(--tb-cream);
+  border: 2px solid var(--tb-charcoal);
+  border-radius: 999px;
+}
+
+.stat-total {
+  font-weight: 700;
+  text-align: right;
+}

@@ -1,1 +1,63 @@
-<h1>Pokémon Details</h1>
+<a routerLink="/" class="btn btn-primary mb-4">← Back to Browse</a>
+
+@if (loading()) {
+  <div class="text-center py-5">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading Pokémon...</span>
+    </div>
+  </div>
+} @else if (error()) {
+  <div class="alert alert-danger">
+    We couldn't find that Pokémon. Check the name or head back to Browse.
+  </div>
+} @else {
+  @if (pokemon(); as p) {
+    <div class="row g-4 align-items-start">
+      <div class="col-md-5">
+        <div class="card artwork-card">
+          <img [src]="image()" [alt]="'Official artwork of ' + displayName()">
+        </div>
+      </div>
+
+      <div class="col-md-7">
+        <p class="dex-number mb-1">#{{ dexNumber() }}</p>
+        <h1 class="text-capitalize">{{ displayName() }}</h1>
+        <p class="genus">{{ genus() }}</p>
+
+        <div class="d-flex gap-2 mb-3">
+          @for (type of types(); track type) {
+            <app-type-badge [type]="type" />
+          }
+        </div>
+
+        <p>{{ description() }}</p>
+
+        <dl class="row facts">
+          <dt class="col-4">Height</dt>
+          <dd class="col-8">{{ p.height / 10 }} m</dd>
+          <dt class="col-4">Weight</dt>
+          <dd class="col-8">{{ p.weight / 10 }} kg</dd>
+          <dt class="col-4">Abilities</dt>
+          <dd class="col-8 text-capitalize">{{ abilities() }}</dd>
+        </dl>
+      </div>
+    </div>
+
+    <section class="card stats-card mt-4">
+      <h2>Base Stats</h2>
+      @for (stat of stats(); track stat.label) {
+        <div class="stat-row">
+          <span class="stat-label">{{ stat.label }}</span>
+          <span class="stat-value">{{ stat.value }}</span>
+          <div class="progress" role="progressbar"
+               [attr.aria-label]="stat.label"
+               [attr.aria-valuenow]="stat.value"
+               aria-valuemin="0" aria-valuemax="255">
+            <div class="progress-bar" [style.width.%]="stat.percent"></div>
+          </div>
+        </div>
+      }
+      <p class="stat-total mb-0">Total: {{ statTotal() }}</p>
+    </section>
+  }
+}

@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, forkJoin, map, of, tap } from 'rxjs';
 import {
-  NamedResource, PokemonSummary, TYPE_NAMES, TypeResponse,
+  NamedResource, PokemonDetail, PokemonSummary, SpeciesResponse, TYPE_NAMES, TypeResponse,
   artworkUrl, idFromUrl,
 } from '../data/pokemon';
 
@@ -32,6 +32,14 @@ export class PokemonService {
       map(([list, types]) => this.buildSummaries(list.results, types)),
       tap((summaries) => (this.cache = summaries))
     );
+  }
+
+    getPokemon(name: string): Observable<PokemonDetail> {
+    return this.http.get<PokemonDetail>(`${API}/pokemon/${name}`);
+  }
+
+  getSpecies(name: string): Observable<SpeciesResponse> {
+    return this.http.get<SpeciesResponse>(`${API}/pokemon-species/${name}`);
   }
 
   private buildSummaries(list: NamedResource[], types: TypeResponse[]): PokemonSummary[] {

@@ -35,3 +35,18 @@ export function artworkUrl(id: number): string {
 export function formatName(name: string): string {
   return name.replace(/-/g, ' ');
 }
+
+export interface PokemonDetail {
+  id: number;
+  name: string;
+  height: number; // decimeters
+  weight: number; // hectograms
+  types: { slot: number; type: NamedResource }[];
+  stats: { base_stat: number; stat: NamedResource }[];
+  abilities: { is_hidden: boolean; ability: NamedResource }[];
+}
+
+export interface SpeciesResponse {
+  genera: { genus: string; language: NamedResource }[];
+  flavor_text_entries: { flavor_text: string; language: NamedResource }[];
+}
